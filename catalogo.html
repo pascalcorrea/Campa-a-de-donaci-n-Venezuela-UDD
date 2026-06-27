@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de Donación · UDD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1b2b;--muted:#6b7280;--line:#ececf1;
+    --ml-yellow:#ffe600;--ml-blue:#3483fa;--ml-blue-dark:#2968c8;
+    --green:#00a650;--bg:#f6f6f8;--card:#fff;
+    --shadow:0 1px 2px rgba(20,20,40,.06),0 6px 20px rgba(20,20,40,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:48px}
+  .top{background:var(--ml-yellow);padding:26px 20px 22px;border-bottom:3px solid #f1d500}
+  .top .kicker{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7a6a00;margin-bottom:6px}
+  .top h1{font-size:25px;font-weight:800;letter-spacing:-.02em;color:#191600;line-height:1.15}
+  .top p{font-size:14px;color:#5d5300;margin-top:7px;font-weight:600}
+  .ship{margin-top:14px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:10px 13px;font-size:13px;font-weight:600;color:#3d3600;display:flex;gap:8px;align-items:flex-start}
+  .ship b{color:#191600}
+  .wrap{max-width:680px;margin:0 auto;padding:18px 14px 0}
+  .count{font-size:13px;font-weight:700;color:var(--muted);margin:4px 4px 14px;letter-spacing:.02em}
+  .grid{display:flex;flex-direction:column;gap:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:96px 1fr}
+  .thumb{background:#f3f4f7;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;min-height:118px}
+  .num{position:absolute;top:7px;left:7px;width:22px;height:22px;border-radius:7px;background:var(--ink);color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .ic{font-size:34px;line-height:1;opacity:.85}
+  .body{padding:13px 14px 14px}
+  .name{font-size:14.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-bottom:8px}
+  .prices{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+  .was{font-size:12.5px;color:#9aa0ab;text-decoration:line-through;font-weight:600}
+  .now{font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .off{background:#e6f7ee;color:var(--green);font-size:11px;font-weight:800;padding:3px 7px;border-radius:6px}
+  .buy{margin-top:12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;background:var(--ml-blue);color:#fff;text-decoration:none;font-size:14.5px;font-weight:800;padding:11px 14px;border-radius:11px;transition:background .15s ease,transform .04s ease}
+  .buy:hover{background:var(--ml-blue-dark)}
+  .buy:active{transform:translateY(1px)}
+  .buy:focus-visible{outline:3px solid #9cc0ff;outline-offset:2px}
+  .buy svg{width:15px;height:15px;flex:none}
+  .foot{text-align:center;color:var(--muted);font-size:12px;font-weight:600;margin:30px 14px 0;line-height:1.6}
+  @media (min-width:560px){.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.top h1{font-size:28px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="kicker">Campaña de Donación · UDD</div>
+    <h1>Catálogo de productos para donación</h1>
+    <p>Toca <b>Comprar</b> en el producto que quieras donar</p>
+  </header>
+  <main class="wrap">
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <p class="foot">Los precios y el stock los define cada vendedor en Mercado Libre y pueden cambiar.</p>
+  </main>
+<script>
+const cartSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>';
+const products=[
+  {ic:"💊", name:"Paracetamol 500 mg · Opko (16 comprimidos)", now:"1.690", link:"https://www.mercadolibre.cl/p/MLC51669587?offer_type=BEST_PRICE&pdp_filters=item_id:MLC1665018373"},
+  {ic:"🩺", name:"Oxímetro de Pulso · de dedo", now:"14.990", link:"https://meli.la/19aUB7A"},
+  {ic:"🩹", name:"Gasas Estériles · Caja 50 unidades", now:"1.890", link:"https://meli.la/1dEX7qx"},
+  {ic:"💧", name:"Alargador Venoso con Llave 3 Pasos · Caja 50 u", now:"18.981", link:"https://meli.la/2W65HEd"},
+  {ic:"🦷", name:"Pasta Dental Colgate Triple Acción · 3 unidades", now:"2.650", link:"https://meli.la/1sun98C"},
+  {ic:"🍼", name:"Leche de Fórmula Nestlé · 800 g", now:"8.490", link:"https://www.mercadolibre.cl/p/MLC21323248?offer_type=BEST_PRICE&pdp_filters=item_id:MLC2965539248"},
+  {ic:"🐟", name:"Atún en Lomitos · Pack 3", now:"3.950", link:"https://meli.la/14V4Kdz"},
+  {ic:"💧", name:"Agua Nestlé Pura Vida · Bidón 6 L", now:"1.990", link:"https://meli.la/2ajSdRh"},
+  {ic:"💧", name:"Agua en Botella 500 ml · Pack 12", now:"5.500", link:"https://meli.la/31jCKiQ"},
+  {ic:"🍎", name:"Compotas Livean · Pack 18", now:"8.720", link:"https://www.mercadolibre.cl/up/MLCU3767830901?offer_type=BEST_PRICE&pdp_filters=item_id:MLC1848905267"},
+  {ic:"🍎", name:"Compotas · Pack 5", now:"2.360", link:"https://www.mercadolibre.cl/p/MLC24264739?offer_type=BEST_PRICE&pdp_filters=item_id:MLC1781263890"},
+  {ic:"🧷", name:"Pañales de Adulto · Talla M", now:"5.200", link:"https://meli.la/24HppR1"},
+  {ic:"🧷", name:"Pañales de Adulto · Talla L", now:"5.220", link:"https://meli.la/2f9BBWG"},
+  {ic:"🍼", name:"Pañales de Niños", now:"8.490", link:"https://meli.la/2nQB7My"},
+  {ic:"🍼", name:"Pañales Recién Nacido", now:"8.880", link:"https://meli.la/324EnkA"},
+  {ic:"🩹", name:"Kit de Curación · unidad", now:"3.110", link:"https://meli.la/159rtwp"},
+  {ic:"🩹", name:"Tela Adhesiva · 12 unidades", now:"10.490", link:"https://meli.la/1MqYcLL"},
+  {ic:"💧", name:"Set de Administración de Suero · 25 unidades", now:"11.990", link:"https://meli.la/2XXrNJy"},
+  {ic:"💧", name:"Suero · Pack 10 unidades", now:"6.599", link:"https://meli.la/2y86c2F"},
+  {ic:"💉", name:"Jeringa Desechable 5 ml", now:"7.290", link:"https://meli.la/2zRGsHT"},
+  {ic:"🧤", name:"Guantes de Látex · Caja 100", now:"4.250", link:"https://meli.la/195VbmV"},
+  {ic:"🧤", name:"Guantes de Nitrilo · Caja 100", now:"3.890", link:"https://meli.la/1BBHiyH"},
+];
+const grid=document.getElementById('grid');
+products.forEach((p,i)=>{
+  const card=document.createElement('article');card.className='card';
+  card.innerHTML=`<div class="thumb"><span class="num">${i+1}</span><span class="ic">${p.ic}</span></div>
+    <div class="body"><div class="name">${p.name}</div>
+    <div class="prices">${p.was?`<span class="was">$${p.was}</span>`:``}<span class="now">$${p.now}</span>${p.off?`<span class="off">${p.off}</span>`:``}</div>
+    <a class="buy" href="${p.link}" target="_blank" rel="noopener">${cartSvg} Comprar</a></div>`;
+  grid.appendChild(card);
+});
+document.getElementById('count').textContent=products.length+' productos disponibles';
+</script>
+</body>
+</html>
